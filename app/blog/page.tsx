@@ -34,6 +34,24 @@ const interns = [
     endDate: "30th March 2027",
     image: "/Bittu.jpeg",
   },
+  {
+    id: 4,
+    name: "Advaita Dey",
+    role: "Java Developer Intern",
+    duration: "6 Months",
+    startDate: "1st September 2026",
+    endDate: "28th February 2027",
+    image: "/Advaita.jpeg", // Note: Ensure image paths start with '/' if stored in /public directory
+  },
+  {
+    id: 5,
+    name: "Akash Kumar Paswan",
+    role: "Java Developer Intern",
+    duration: "6 Months",
+    startDate: "2nd November 2026",
+    endDate: "30th April 2027",
+    image: "/Akash.jpeg", // Note: Ensure image paths start with '/' if stored in /public directory
+  },
 ]
 
 export default function BlogPage() {
@@ -104,14 +122,14 @@ export default function BlogPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
             {interns.map((student) => (
               <div
                 key={student.id}
                 className="group overflow-hidden rounded-2xl border border-border bg-card transition-all duration-300 hover:shadow-xl hover:-translate-y-1 flex flex-col"
               >
                 {/* Full-width Square Image */}
-                <div className="relative w-full aspect-square overflow-hidden bg-muted">
+                <div className="relative w-full aspect-[1/1] overflow-hidden bg-muted">
                   <Image
                     src={student.image}
                     alt={student.name}

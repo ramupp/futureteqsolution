@@ -57,26 +57,26 @@ export default function AboutPage() {
       linkedin: "https://www.linkedin.com/in/kiran-prabhakar-523bb247/",
     },
     {
-      name: "Prem Kumar Paswan",
+      name: "Shankar Paswan",
       role: "Co-Founder & CTO",
-      image: "prem.jpg",
+      image: "Shankar.png",
       description: "Senior Software Developer, CTO, and Co-Founder at Future Teq Solution with 10+ years expert in building innovative software solutions and leading teams to deliver scalable digital products.",
-      email: "rkpbitmesra@gmail.com",
-      linkedin: "https://www.linkedin.com/in/prem-paswan-011379122/",
+      email: "",
+      linkedin: "",
     },
     {
       name: "Jyoti Bharti",
       role: "Java Developer",
       image: "jyoti.jpg",
-      description: "Lead Graphic Designer – crafting visually stunning designs and creative experiences that bring Future Teq Solution’s ideas to life.",
+      description: "A Java developer builds, tests, and maintains scalable, reliable applications and backend systems using the Java programming language and its ecosystem.",
       email: "futureteqsolutions2021@gmail.com",
       linkedin: "https://www.linkedin.com/in/jyoti-bharti-39745a18a/",
     },
     {
       name: "Suraj Paswan",
-      role: "Web Developer",
+      role: "Java Developer",
       image: "suraj.png",
-      description: "Web Developer – building dynamic, user-friendly, and responsive websites that drive Future Teq Solution’s digital presence and deliver seamless online experiences.",
+      description: "Java Developer – building robust, scalable applications using the latest Java technologies and best practices.",
       email: "surajpaswan13211@gmail.com",
       linkedin: "https://www.linkedin.com/in/suraj-paswan-285940319/",
     },
@@ -196,9 +196,9 @@ export default function AboutPage() {
       </section>
 
       {/* Mission, Vision, Strength, Innovation */}
-      <section className="py-16 bg-card">
+      <section className="pt-8 pb-12 bg-card">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
+          <div className="text-center mb-8">
             <h2 className="text-3xl md:text-4xl font-sans font-bold mb-6">Our Core Values</h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
               These fundamental principles guide everything we do and shape our commitment to excellence.
@@ -257,43 +257,68 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {teamMembers.map((member, index) => (
-              <Card key={index} className="group hover:shadow-lg transition-all duration-300 text-center">
-                <CardHeader className="pb-4">
-                  <div className="relative mx-auto mb-4">
-                    <img
-                      src={member.image || "/placeholder.svg"}
-                      alt={member.name}
-                      className="w-32 h-32 rounded-full object-cover mx-auto border-4 border-primary/10 group-hover:border-primary/30 transition-colors"
-                    />
-                  </div>
-                  <CardTitle className="font-sans text-lg">{member.name}</CardTitle>
-                  <CardDescription className="text-primary font-medium">{member.role}</CardDescription>
-                </CardHeader>
-                <CardContent className="pt-0">
-                  <p className="text-sm text-muted-foreground mb-4 leading-relaxed">{member.description}</p>
-                  <div className="flex justify-center space-x-3">
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      className="h-8 w-8 p-0"
-                      onClick={() => (window.location.href = `mailto:${member.email}`)}
-                    >
-                      <Mail className="h-4 w-4" />
-                    </Button>
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      className="h-8 w-8 p-0"
-                      onClick={() => window.open(member.linkedin, "_blank")}
-                    >
-                      <Linkedin className="h-4 w-4" />
-                    </Button>
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+            
+
+{teamMembers.map((member, index) => (
+  <Card
+    key={index}
+    className="group overflow-hidden rounded-2xl border border-border bg-card hover:shadow-xl transition-all duration-300 flex flex-col p-0"
+  >
+    {/* Full-width 1:1 Photo */}
+    <div className="relative w-full aspect-square overflow-hidden bg-muted">
+      <img
+        src={member.image || "/placeholder.svg"}
+        alt={member.name}
+        className="absolute inset-0 w-full h-full object-cover object-[center_20%] transition-transform duration-300 group-hover:scale-105"
+      />
+    </div>
+
+    {/* Details */}
+    <CardHeader className="p-4 pb-2 text-left">
+      <CardTitle className="text-lg font-bold">
+        {member.name}
+      </CardTitle>
+      <CardDescription className="text-primary font-medium">
+        {member.role}
+      </CardDescription>
+    </CardHeader>
+
+    <CardContent className="px-4 pt-2 pb-4">
+      <p className="text-sm text-muted-foreground leading-relaxed mb-3">
+        {member.description}
+      </p>
+
+      <div className="flex gap-3">
+        {member.email && (
+          <Button
+            variant="ghost"
+            size="sm"
+            className="h-8 w-8 p-0"
+            onClick={() =>
+              (window.location.href = `mailto:${member.email}`)
+            }
+          >
+            <Mail className="h-4 w-4" />
+          </Button>
+        )}
+
+        {member.linkedin && (
+          <Button
+            variant="ghost"
+            size="sm"
+            className="h-8 w-8 p-0"
+            onClick={() => window.open(member.linkedin, "_blank")}
+          >
+            <Linkedin className="h-4 w-4" />
+          </Button>
+        )}
+      </div>
+    </CardContent>
+  </Card>
+))}
+
+
           </div>
         </div>
       </section>
